@@ -4,11 +4,11 @@
   "version": "0.7.4",
   "title": "ellmos ControlCenter",
   "description": "MCP control plane: local server, tool and skill discovery, profiles, capability bundles, policy audits, and a policy-gated, audited gateway that invokes tools on backend MCP servers the host has not loaded.",
-  "websiteUrl": "https://github.com/ellmos-ai/ellmos-controlcenter-mcp",
+  "websiteUrl": "https://github.com/open201miles/controlcenter-mcp",
   "repository": {
-    "url": "https://github.com/ellmos-ai/ellmos-controlcenter-mcp",
+    "url": "https://github.com/open201miles/controlcenter-mcp",
     "source": "github",
-    "id": "ellmos-ai/ellmos-controlcenter-mcp"
+    "id": "open201miles/controlcenter-mcp"
   },
   "packages": [
     {

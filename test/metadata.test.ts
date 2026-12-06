@@ -61,7 +61,7 @@ describe("metadata & manifest parity", () => {
     expect(llmsTxt).toMatch(/Last-checked: \d{4}-\d{2}-\d{2}/);
     expect(llmsTxt).toMatch(/Test status: (\d+)\/\1 Vitest tests passing \(100% green\)/);
     expect(llmsTxt).toContain("io.github.ellmos-ai/ellmos-controlcenter-mcp");
-    expect(llmsTxt).toContain("https://github.com/ellmos-ai/ellmos-controlcenter-mcp");
+    expect(llmsTxt).toContain("https://github.com/open201miles/controlcenter-mcp");
     expect(llmsTxt).toContain("License: MIT");
     expect(llmsTxt).toContain("Attribution: NOTICE");
     expect(llmsTxt).toContain("THIRD_PARTY_LICENSES.txt");
@@ -151,8 +151,8 @@ describe("metadata & manifest parity", () => {
     expect(securityMd).toContain("security@ellmos.ai");
     expect(securityMd).toContain("support@lukasgeiger.com");
     expect(securityMd).toContain("lukas@open-bricks.org");
-    expect(securityMd).toContain("https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues");
-    expect(securityMd).toContain("https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories");
+    expect(securityMd).toContain("https://github.com/open201miles/controlcenter-mcp/issues");
+    expect(securityMd).toContain("https://github.com/open201miles/controlcenter-mcp/security/advisories");
   });
 
   it("ensures SECURITY.md documents SLAs, umbrella contact, and supported versions", () => {

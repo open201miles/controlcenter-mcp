@@ -4,7 +4,7 @@
 
 Last-checked: 2026-11-16
 Test status: 295/295 Vitest tests passing (100% green) [2 conditional canonical-lock cases skipped when lock-master root is absent; 297 total defined]
-Canonical repository: https://github.com/ellmos-ai/ellmos-controlcenter-mcp
+Canonical repository: https://github.com/open201miles/controlcenter-mcp
 npm package: https://www.npmjs.com/package/ellmos-controlcenter-mcp
 MCP registry name: io.github.ellmos-ai/ellmos-controlcenter-mcp
 License: MIT (§ 521 BGB statutory notice)
@@ -182,5 +182,5 @@ ellmos-controlcenter-mcp
 
 ## Related projects
 
-- [COMA](https://github.com/ellmos-ai/coma): Local file-based agent-job coordination and agent-process startup/status (a separate project).
-- [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack): Manifest-based Git fetch blueprint; its manifest lists ControlCenter as module `controlcenter-mcp` with the declared `control-plane` label. Follow ControlCenter's setup instructions.
+- [COMA](https://github.com/open201miles/coma): Local file-based agent-job coordination and agent-process startup/status (a separate project).
+- [agent-ops-stack](https://github.com/open201miles/agent-ops-stack): Manifest-based Git fetch blueprint; its manifest lists ControlCenter as module `controlcenter-mcp` with the declared `control-plane` label. Follow ControlCenter's setup instructions.

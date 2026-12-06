@@ -42,7 +42,7 @@ Since version 0.5.0, ControlCenter includes a policy-gated gateway (`controlcent
 
 ### Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it privately via GitHub **[Private Vulnerability Reporting](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories)** or directly via email:
+If you discover a security vulnerability, please report it privately via GitHub **[Private Vulnerability Reporting](https://github.com/open201miles/controlcenter-mcp/security/advisories)** or directly via email:
 - **Umbrella Security Contact:** [security@open-bricks.org](mailto:security@open-bricks.org)
 - **Security Contact:** [security@ellmos.ai](mailto:security@ellmos.ai)
 - **Maintainer:** [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
@@ -57,7 +57,7 @@ We acknowledge receipt of vulnerability reports within 48 hours, provide a preli
 | 0.7.x | :white_check_mark: Supported | Active release branch |
 | < 0.7.0 | :x: Unsupported | Deprecated alpha releases |
 
-- **Public Issue Tracker (Non-Sensitive Only):** [GitHub Issues](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues)
+- **Public Issue Tracker (Non-Sensitive Only):** [GitHub Issues](https://github.com/open201miles/controlcenter-mcp/issues)
 
 ---
 
@@ -94,7 +94,7 @@ Seit Version 0.5.0 verfügt ControlCenter über ein richtliniengesteuertes Gatew
 
 ### Meldung von Sicherheitslücken
 
-Sicherheitsrelevante Schwachstellen melden Sie bitte vertraulich über die GitHub-Funktion **[Private Vulnerability Reporting](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories)** oder direkt per E-Mail:
+Sicherheitsrelevante Schwachstellen melden Sie bitte vertraulich über die GitHub-Funktion **[Private Vulnerability Reporting](https://github.com/open201miles/controlcenter-mcp/security/advisories)** oder direkt per E-Mail:
 - **Sicherheitskontakt (Dachorganisation):** [security@open-bricks.org](mailto:security@open-bricks.org)
 - **Sicherheitskontakt:** [security@ellmos.ai](mailto:security@ellmos.ai)
 - **Maintainer:** [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
@@ -109,5 +109,5 @@ Wir bestätigen den Eingang von Meldungen innerhalb von 48 Stunden, liefern inne
 | 0.7.x | :white_check_mark: Ja | Aktiver Release-Zweig |
 | < 0.7.0 | :x: Nein | Veraltete Alpha-Versionen |
 
-- **Öffentlicher Issue Tracker (nur unkritische Fragen):** [GitHub Issues](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues)
+- **Öffentlicher Issue Tracker (nur unkritische Fragen):** [GitHub Issues](https://github.com/open201miles/controlcenter-mcp/issues)
 

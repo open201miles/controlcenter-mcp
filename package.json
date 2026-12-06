@@ -72,12 +72,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ellmos-ai/ellmos-controlcenter-mcp.git"
+    "url": "git+https://github.com/open201miles/controlcenter-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues"
+    "url": "https://github.com/open201miles/controlcenter-mcp/issues"
   },
-  "homepage": "https://github.com/ellmos-ai/ellmos-controlcenter-mcp#readme",
+  "homepage": "https://github.com/open201miles/controlcenter-mcp#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.31.0",
     "zod": "^3.23.8"

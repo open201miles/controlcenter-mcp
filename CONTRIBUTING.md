@@ -7,7 +7,7 @@
 <a id="english"></a>
 ## English
 
-Thank you for your interest in contributing to **ellmos-controlcenter-mcp** (`ellmos-ai/ellmos-controlcenter-mcp`), the authoritative Model Context Protocol (MCP) control plane and policy-gated gateway server for local-first MCP stack discovery, profile management, capability bundle composition, and on-demand tool routing.
+Thank you for your interest in contributing to **ellmos-controlcenter-mcp** (`open201miles/controlcenter-mcp`), the authoritative Model Context Protocol (MCP) control plane and policy-gated gateway server for local-first MCP stack discovery, profile management, capability bundle composition, and on-demand tool routing.
 
 ### 1. Architectural Principles & 10 Governance Invariants
 
@@ -34,7 +34,7 @@ The GitHub repository linked above is the authoritative source. Work in your own
 
 ```bash
 # Clone the repository
-git clone https://github.com/ellmos-ai/ellmos-controlcenter-mcp.git
+git clone https://github.com/open201miles/controlcenter-mcp.git
 cd ellmos-controlcenter-mcp
 
 # Install dependencies
@@ -74,7 +74,7 @@ Please report security issues privately:
 <a id="deutsch"></a>
 ## Deutsch
 
-Vielen Dank für dein Interesse an einer Mitwirkung bei **ellmos-controlcenter-mcp** (`ellmos-ai/ellmos-controlcenter-mcp`), dem maßgeblichen Model Context Protocol (MCP) Control-Plane- und Policy-Gated Gateway-Server für lokale MCP-Stack-Erkennung, Profilverwaltung, Capability-Bundle-Komposition und dynamisches Tool-Routing.
+Vielen Dank für dein Interesse an einer Mitwirkung bei **ellmos-controlcenter-mcp** (`open201miles/controlcenter-mcp`), dem maßgeblichen Model Context Protocol (MCP) Control-Plane- und Policy-Gated Gateway-Server für lokale MCP-Stack-Erkennung, Profilverwaltung, Capability-Bundle-Komposition und dynamisches Tool-Routing.
 
 ### 1. Architektur-Prinzipien & 10 Governance-Invarianten
 
@@ -101,7 +101,7 @@ Maßgeblich ist das oben verlinkte GitHub-Repository. Arbeite in deinem eigenen 
 
 ```bash
 # Repository klonen
-git clone https://github.com/ellmos-ai/ellmos-controlcenter-mcp.git
+git clone https://github.com/open201miles/controlcenter-mcp.git
 cd ellmos-controlcenter-mcp
 
 # Abhängigkeiten installieren
