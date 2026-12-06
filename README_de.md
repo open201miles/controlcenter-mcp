@@ -9,7 +9,7 @@
 
 *Teil der [ellmos-ai](https://github.com/ellmos-ai)-Familie.*
 
-[![CI](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/controlcenter-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/controlcenter-mcp/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/ellmos-controlcenter-mcp.svg)](https://www.npmjs.com/package/ellmos-controlcenter-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
@@ -275,7 +275,7 @@ ControlCenter erzwingt 10 architektonische und betriebliche Invarianten, um Loca
 
 - **Phase:** Alpha
 - **Version:** `0.7.4`
-- **Repository:** [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp)
+- **Repository:** [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp)
 - **npm:** [`ellmos-controlcenter-mcp`](https://www.npmjs.com/package/ellmos-controlcenter-mcp)
 - **CI-Checks:** `npm run test` und `npm run build`
 - **Ziel:** Lokale MCP-Stacks sichtbar, prüfbar und reproduzierbar konfigurierbar machen
@@ -602,7 +602,7 @@ Passende Suchphrasen:
 Kopiere diesen Prompt in Claude Code, Codex, Gemini oder einen anderen MCP-fähigen Assistenten, um `ellmos-controlcenter-mcp` sicher über npm oder ein getaggtes Release zu installieren und zu prüfen:
 
 ```text
-Installiere und verifiziere https://github.com/ellmos-ai/ellmos-controlcenter-mcp (bevorzuge das npm-Paket oder ein getaggtes Release, niemals ungeprüfte Remote-Shell-Pipes):
+Installiere und verifiziere https://github.com/open201miles/controlcenter-mcp (bevorzuge das npm-Paket oder ein getaggtes Release, niemals ungeprüfte Remote-Shell-Pipes):
 1. Lies zuerst llms.txt und SKILL.md im Repo-Root.
 2. Installiere global über `npm install -g ellmos-controlcenter-mcp` (Node.js >=20) oder baue sauber aus dem Quellcode (`npm ci && npm run build`).
 3. Prüfe den Build mit `npm test` (aus dem Quellcode) bzw. über `npm list -g ellmos-controlcenter-mcp` und übernimm die unten gezeigte `mcpServers`-Konfiguration, ohne unbeteiligte Dateien zu verändern.
@@ -629,7 +629,7 @@ ellmos-controlcenter-dashboard
 ### Option 2: Installation aus dem Quellcode
 
 ```bash
-git clone https://github.com/ellmos-ai/ellmos-controlcenter-mcp.git
+git clone https://github.com/open201miles/controlcenter-mcp.git
 cd ellmos-controlcenter-mcp
 npm install
 npm run build
@@ -838,36 +838,36 @@ Dieser MCP-Server ist Teil des **[ellmos-ai](https://github.com/ellmos-ai)**-Ök
 
 | Server | Tools | Fokus | npm |
 |--------|-------|-------|-----|
-| [FileCommander](https://github.com/ellmos-ai/ellmos-filecommander-mcp) | 50 | Dateisystem, Prozessverwaltung, interaktive Sitzungen, Cloud-Lock-sichere Operationen | [`ellmos-filecommander-mcp`](https://www.npmjs.com/package/ellmos-filecommander-mcp) |
-| [CodeCommander](https://github.com/ellmos-ai/ellmos-codecommander-mcp) | 23 | Code-Analyse, JSON-Reparatur, Imports, Diffs, Regex | [`ellmos-codecommander-mcp`](https://www.npmjs.com/package/ellmos-codecommander-mcp) |
-| [Clatcher](https://github.com/ellmos-ai/ellmos-clatcher-mcp) | 12 | Dateireparatur, Formatkonvertierung, Batch-Operationen | [`ellmos-clatcher-mcp`](https://www.npmjs.com/package/ellmos-clatcher-mcp) |
-| [n8n Manager](https://github.com/ellmos-ai/n8n-manager-mcp) | 19 | n8n-Workflow-Verwaltung über KI-Assistenten | [`n8n-manager-mcp`](https://www.npmjs.com/package/n8n-manager-mcp) |
-| **[ControlCenter](https://github.com/ellmos-ai/ellmos-controlcenter-mcp)** | **34** | **MCP-Stack-, Tool- und Skill-Discovery; Profilauflösung und Audit; rein lesende Host-Register für Sperren, Rechte, Entscheidungen, Policies, Pläne und Ressourcen** | **[`ellmos-controlcenter-mcp`](https://www.npmjs.com/package/ellmos-controlcenter-mcp)** |
-| [Homebase](https://github.com/ellmos-ai/ellmos-homebase-mcp) | 51 | Local-first LLM-Gedächtnis, Wissen, Zustand, Routing, Schwarm-Orchestrierung | [`ellmos-homebase-mcp`](https://www.npmjs.com/package/ellmos-homebase-mcp) (alpha) |
-| [ServerCommander](https://github.com/ellmos-ai/ellmos-servercommander-mcp) | 8 | Server-Operationen: Health-Checks, Log-Analyse, Deploy-Dry-Runs, Mail-Diagnose | [`ellmos-servercommander-mcp`](https://www.npmjs.com/package/ellmos-servercommander-mcp) (alpha) |
-| [Blender Use](https://github.com/ellmos-ai/ellmos-blender-use-mcp) | 4 | Headless Blender-Asset-QA und FBX-Reimport-Verifikation | [`ellmos-blender-use-mcp`](https://www.npmjs.com/package/ellmos-blender-use-mcp) (alpha) |
-| [Open Compute](https://github.com/ellmos-ai/open-compute-mcp) | 19 | Modell-agnostischer Computer-Use: Capture, safety-gated Aktionen, Windows-UIA | [`open-compute-mcp`](https://www.npmjs.com/package/open-compute-mcp) (alpha) |
+| [FileCommander](https://github.com/open201miles/filecommander-mcp) | 50 | Dateisystem, Prozessverwaltung, interaktive Sitzungen, Cloud-Lock-sichere Operationen | [`ellmos-filecommander-mcp`](https://www.npmjs.com/package/ellmos-filecommander-mcp) |
+| [CodeCommander](https://github.com/open201miles/codecommander-mcp) | 23 | Code-Analyse, JSON-Reparatur, Imports, Diffs, Regex | [`ellmos-codecommander-mcp`](https://www.npmjs.com/package/ellmos-codecommander-mcp) |
+| [Clatcher](https://github.com/open201miles/clatcher-mcp) | 12 | Dateireparatur, Formatkonvertierung, Batch-Operationen | [`ellmos-clatcher-mcp`](https://www.npmjs.com/package/ellmos-clatcher-mcp) |
+| [n8n Manager](https://github.com/open201miles/n8n-manager-mcp) | 19 | n8n-Workflow-Verwaltung über KI-Assistenten | [`n8n-manager-mcp`](https://www.npmjs.com/package/n8n-manager-mcp) |
+| **[ControlCenter](https://github.com/open201miles/controlcenter-mcp)** | **34** | **MCP-Stack-, Tool- und Skill-Discovery; Profilauflösung und Audit; rein lesende Host-Register für Sperren, Rechte, Entscheidungen, Policies, Pläne und Ressourcen** | **[`ellmos-controlcenter-mcp`](https://www.npmjs.com/package/ellmos-controlcenter-mcp)** |
+| [Homebase](https://github.com/open201miles/homebase-mcp) | 51 | Local-first LLM-Gedächtnis, Wissen, Zustand, Routing, Schwarm-Orchestrierung | [`ellmos-homebase-mcp`](https://www.npmjs.com/package/ellmos-homebase-mcp) (alpha) |
+| [ServerCommander](https://github.com/open201miles/servercommander-mcp) | 8 | Server-Operationen: Health-Checks, Log-Analyse, Deploy-Dry-Runs, Mail-Diagnose | [`ellmos-servercommander-mcp`](https://www.npmjs.com/package/ellmos-servercommander-mcp) (alpha) |
+| [Blender Use](https://github.com/open201miles/blender-use-mcp) | 4 | Headless Blender-Asset-QA und FBX-Reimport-Verifikation | [`ellmos-blender-use-mcp`](https://www.npmjs.com/package/ellmos-blender-use-mcp) (alpha) |
+| [Open Compute](https://github.com/open201miles/open-compute-mcp) | 19 | Modell-agnostischer Computer-Use: Capture, safety-gated Aktionen, Windows-UIA | [`open-compute-mcp`](https://www.npmjs.com/package/open-compute-mcp) (alpha) |
 
 ### KI-Infrastruktur
 
 | Projekt | Beschreibung |
 |---------|-------------|
 | [BACH](https://github.com/ellmos-ai/bach) | Local-first textbasiertes OS für LLM-Agenten — 113+ Handler, 550+ Tools, SQLite-Memory |
-| [open-compute](https://github.com/ellmos-ai/open-compute) | Modell-agnostischer Computer-Use-Kern hinter Open Compute MCP |
-| [clutch](https://github.com/ellmos-ai/clutch) | Provider-neutrale LLM-Orchestrierung mit Auto-Routing und Budget-Tracking |
+| [open-compute](https://github.com/open201miles/open-compute) | Modell-agnostischer Computer-Use-Kern hinter Open Compute MCP |
+| [clutch](https://github.com/open201miles/clutch) | Provider-neutrale LLM-Orchestrierung mit Auto-Routing und Budget-Tracking |
 | [rinnsal](https://github.com/ellmos-ai/rinnsal) | Leichte Agent-Memory-, Connector- und Automatisierungsinfrastruktur |
-| [ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) | Self-hosted AI Research Stack (Ollama + n8n + Rinnsal + KnowledgeDigest) |
-| [MarbleRun](https://github.com/ellmos-ai/MarbleRun) | Autonomes Agent-Chain-Framework für Claude Code |
-| [gardener](https://github.com/ellmos-ai/gardener) | Minimalistischer datenbankgetriebener LLM-OS-Prototyp (4 Funktionen, 1 Tabelle) |
-| [ellmos-tests](https://github.com/ellmos-ai/ellmos-tests) | Testframework für LLM-Betriebssysteme (7 Dimensionen) |
-| [COMA](https://github.com/ellmos-ai/coma) | Lokale dateibasierte Jobkoordination für Agenten sowie Start und Statusabfrage von Agentenprozessen (eigenständiges Projekt). |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | Manifestbasierte Git-Fetch-Vorlage; das Manifest führt ControlCenter als Modul `controlcenter-mcp` mit dem deklarierten Label `control-plane`. Die Einrichtung folgt der ControlCenter-Anleitung. |
+| [ellmos-stack](https://github.com/open201miles/201miles-stack) | Self-hosted AI Research Stack (Ollama + n8n + Rinnsal + KnowledgeDigest) |
+| [MarbleRun](https://github.com/open201miles/marblerun) | Autonomes Agent-Chain-Framework für Claude Code |
+| [gardener](https://github.com/open201miles/gardener) | Minimalistischer datenbankgetriebener LLM-OS-Prototyp (4 Funktionen, 1 Tabelle) |
+| [ellmos-tests](https://github.com/open201miles/201miles-tests) | Testframework für LLM-Betriebssysteme (7 Dimensionen) |
+| [COMA](https://github.com/open201miles/coma) | Lokale dateibasierte Jobkoordination für Agenten sowie Start und Statusabfrage von Agentenprozessen (eigenständiges Projekt). |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | Manifestbasierte Git-Fetch-Vorlage; das Manifest führt ControlCenter als Modul `controlcenter-mcp` mit dem deklarierten Label `control-plane`. Die Einrichtung folgt der ControlCenter-Anleitung. |
 
 ### Open-Science & Forschung
 
 | Projekt | Ökosystem | Fokus |
 |---|---|---|
-| [build-your-users-mind](https://github.com/ellmos-ai/build-your-users-mind) | `ellmos-ai` | Open-Science Rekonstruktion mentaler Nutzermodelle & Kognitionsframework |
+| [build-your-users-mind](https://github.com/open201miles/build-your-users-mind) | `ellmos-ai` | Open-Science Rekonstruktion mentaler Nutzermodelle & Kognitionsframework |
 
 ### Desktop-Software & Begleitwerkzeuge
 

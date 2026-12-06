@@ -72,7 +72,7 @@ context packing. It is not the owner of every stack component.
 - `.STACKS/ellmos-stack/` is the current all-in-one local AI research stack:
   Ollama, n8n, Rinnsal, KnowledgeDigest, and service scripts.
 - `.STACKS/ellmos-stack/README.md` references a stack family and a canonical
-  future `ellmos-ai/stacks` catalog with a shared manifest schema.
+  future `open201miles/stacks` catalog with a shared manifest schema.
 - `agent-ops-stack` is documented as the multi-agent operations stack concept:
   `ticket-master`, `lock-master`, `build-your-users-mind`, skills,
   `controlcenter-mcp`, and `homebase-mcp`.

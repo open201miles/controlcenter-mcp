@@ -1,6 +1,6 @@
 # Third-Party Licenses & Transparency Notice (Level 1 SBOM)
 
-> **Project:** `ellmos-ai/ellmos-controlcenter-mcp`<br>
+> **Project:** `open201miles/controlcenter-mcp`<br>
 > **Initial Audit:** 2026-09-14<br>
 > **Re-Audit (Pfad A):** 2026-09-26<br>
 > **Re-Audit (Pfad B):** 2026-09-28<br>
