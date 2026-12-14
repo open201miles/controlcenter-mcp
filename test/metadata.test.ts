@@ -147,10 +147,12 @@ describe("metadata & manifest parity", () => {
     expect(securityMd).toContain("Gateway Safety Model & Eigendark Invariants");
     expect(securityMd).toContain("controlcenter_invoke");
     expect(securityMd).toContain("gateway-audit.jsonl");
-    expect(securityMd).toContain("security@open-bricks.org");
-    expect(securityMd).toContain("security@ellmos.ai");
-    expect(securityMd).toContain("support@lukasgeiger.com");
-    expect(securityMd).toContain("lukas@open-bricks.org");
+    expect(securityMd).toContain("security/advisories/new");
+    // Fallback stays usable while private vulnerability reporting is disabled (EN + DE).
+    expect(securityMd.split("title=Security%20contact%20request").length - 1).toBe(2);
+    for (const dead of ["security@open-bricks.org", "security@ellmos.ai", "support@lukasgeiger.com", "lukas@open-bricks.org"]) {
+      expect(securityMd).not.toContain(dead);
+    }
     expect(securityMd).toContain("https://github.com/open201miles/controlcenter-mcp/issues");
     expect(securityMd).toContain("https://github.com/open201miles/controlcenter-mcp/security/advisories");
   });
@@ -654,8 +656,10 @@ describe("metadata & manifest parity", () => {
     expect(contributingMd).not.toMatch(/C:[/\\](?:Users|_Local_DEV)[/\\]/);
     expect(contributingMd).toContain("521 BGB");
     expect(contributingMd).toContain("Gefälligkeitsrecht");
-    expect(contributingMd).toContain("security@open-bricks.org");
-    expect(contributingMd).toContain("security@ellmos.ai");
+    expect(contributingMd).toContain("security/advisories/new");
+    for (const dead of ["security@open-bricks.org", "security@ellmos.ai", "support@lukasgeiger.com", "lukas@open-bricks.org", "conduct@ellmos.ai"]) {
+      expect(contributingMd).not.toContain(dead);
+    }
   });
 
   it("ensures CI workflows auto-assign.yml and label-sync.yml are provisioned with least privilege and concurrency", () => {
@@ -824,8 +828,10 @@ describe("metadata & manifest parity", () => {
     expect(coc).toContain("# Verhaltenskodex / Code of Conduct");
     expect(coc).toContain("## Deutsch");
     expect(coc).toContain("## English");
-    expect(coc).toContain("conduct@ellmos.ai");
-    expect(coc).toContain("support@lukasgeiger.com");
+    expect(coc.split("title=Conduct%20contact%20request").length - 1).toBe(2);
+    for (const dead of ["conduct@ellmos.ai", "support@lukasgeiger.com"]) {
+      expect(coc).not.toContain(dead);
+    }
     expect(coc).toContain("Contributor Covenant v2.1");
     expect(packageJson.files).toContain("CODE_OF_CONDUCT.md");
   });

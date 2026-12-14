@@ -22,11 +22,11 @@ All contributions must strictly uphold our core architectural invariants:
 7. **Nearest Permission Register Introspection (`INV-PERM-07`)**: Hierarchical, recursive discovery and evaluation of `LOCK.permissions.json` up directory trees to enforce granular role-based tool and file permissions.
 8. **Read-Only Host Governance Federation (`INV-GOV-08`)**: Transparent read-only mirroring of host-level decisions, policy registries, and system/software inventories (`.SYNC/_inventory/inventory.db`) without mutating authority.
 9. **Cloud-Sync Conflict Hardening (`INV-SYNC-09`)**: Hardened `.gitignore` defense preventing cloud-sync collisions (`*-WORKSTATION*`, `*-IDEAPAD*`, `*conflicted copy*`) and multi-agent coordination locks (`LOCK*`, `LOCK.user.*`, `LOCK.until.*`, `LOCK.condition.*`).
-10. **Bilingual Security SLA (`INV-SLA-10`)**: Binding 48-hour response confirmation, 5-business-day triage assessment, and coordinated vulnerability remediation via `security@open-bricks.org` and `security@ellmos.ai`.
+10. **Bilingual Security Policy (`INV-SLA-10`)**: Best-effort 48-hour acknowledgment target, 5-business-day triage target, and coordinated vulnerability remediation via GitHub Private Vulnerability Reporting (see `SECURITY.md`; detail-free fallback if the form is unavailable).
 
 ### 2. Community Standards & Code of Conduct
 
-We are committed to providing a friendly, safe, and welcoming environment for all participants. All contributors are expected to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). Please report unacceptable behavior to [conduct@ellmos.ai](mailto:conduct@ellmos.ai) or [support@lukasgeiger.com](mailto:support@lukasgeiger.com).
+We are committed to providing a friendly, safe, and welcoming environment for all participants. All contributors are expected to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). Please report unacceptable behavior through a [detail-free conduct contact request](https://github.com/open201miles/controlcenter-mcp/issues/new?title=Conduct%20contact%20request) (no details in the public issue); a maintainer will then arrange a private channel.
 
 ### 3. Local Development Workflow
 
@@ -66,8 +66,8 @@ This software is provided free of charge as open-source software under the MIT L
 ### 6. Security Contact & Vulnerability Reporting
 
 Please report security issues privately:
-- Maintainer & Security Team: [security@open-bricks.org](mailto:security@open-bricks.org), [security@ellmos.ai](mailto:security@ellmos.ai), [lukas@open-bricks.org](mailto:lukas@open-bricks.org), [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
-- Adhere to the 48h Security Response SLA (`INV-SLA-10`) as detailed in [SECURITY.md](SECURITY.md).
+- GitHub Private Vulnerability Reporting: <https://github.com/open201miles/controlcenter-mcp/security/advisories/new>; if that form is unavailable, use the detail-free fallback described in [SECURITY.md](SECURITY.md). There is no monitored security mailbox.
+- Best-effort response targets (`INV-SLA-10`) are detailed in [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -89,11 +89,11 @@ Alle Beiträge müssen unsere verbindlichen Kern-Invarianten strikt einhalten:
 7. **Hierarchische Rechteprüfung (`INV-PERM-07`)**: Rekursive Erkennung und Auswertung von `LOCK.permissions.json` entlang des Verzeichnisbaums zur Durchsetzung rollenbasierter Werkzeug- und Dateiberechtigungen.
 8. **Schreibgeschützte Host-Governance-Spiegelung (`INV-GOV-08`)**: Transparente Read-Only-Spiegelung von Host-Entscheidungen, Richtlinien und System-/Software-Inventaren (`.SYNC/_inventory/inventory.db`) ohne schreibende Hoheit.
 9. **Cloud-Sync Konflikt- & Lock-Schutz (`INV-SYNC-09`)**: Gehärtete `.gitignore` gegen Cloud-Sync-Konfliktdateien (`*-WORKSTATION*`, `*-IDEAPAD*`, `*conflicted copy*`) und Multi-Agenten-Locks (`LOCK*`, `LOCK.user.*`, `LOCK.until.*`, `LOCK.condition.*`).
-10. **Zweisprachige Sicherheits-SLA (`INV-SLA-10`)**: Verbindliche 48-Stunden-Erstantwortgarantie, 5-Werktage-Triage-Zusage und koordinierte Behebung von Sicherheitsmeldungen über `security@open-bricks.org` und `security@ellmos.ai`.
+10. **Zweisprachige Sicherheitsrichtlinie (`INV-SLA-10`)**: Best-Effort-Ziel für die Bestätigung innerhalb von 48 Stunden, Triage-Ziel von 5 Werktagen und koordinierte Behebung von Sicherheitsmeldungen über GitHub Private Vulnerability Reporting (siehe `SECURITY.md`; detailfreier Ausweichweg, falls das Formular nicht verfügbar ist).
 
 ### 2. Community-Standards & Verhaltenskodex
 
-Wir setzen uns für ein offenes, sicheres und einladendes Umfeld für alle Teilnehmenden ein. Alle Beitragenden verpflichten sich zur Einhaltung unseres [Verhaltenskodex](CODE_OF_CONDUCT.md). Bitte melden Sie inakzeptables Verhalten an [conduct@ellmos.ai](mailto:conduct@ellmos.ai) oder [support@lukasgeiger.com](mailto:support@lukasgeiger.com).
+Wir setzen uns für ein offenes, sicheres und einladendes Umfeld für alle Teilnehmenden ein. Alle Beitragenden verpflichten sich zur Einhaltung unseres [Verhaltenskodex](CODE_OF_CONDUCT.md). Bitte melden Sie inakzeptables Verhalten über eine [detailfreie Kontaktanfrage](https://github.com/open201miles/controlcenter-mcp/issues/new?title=Conduct%20contact%20request) (keine Details im öffentlichen Issue); ein Maintainer vereinbart dann einen vertraulichen Kanal.
 
 ### 3. Lokaler Entwicklungsworkflow
 
@@ -133,5 +133,5 @@ Diese Software wird unentgeltlich als Open-Source-Software unter den Bedingungen
 ### 6. Sicherheitskontakt & Meldung von Schwachstellen
 
 Sicherheitsrelevante Befunde bitte vertraulich melden an:
-- Betreuer & Sicherheitsteam: [security@open-bricks.org](mailto:security@open-bricks.org), [security@ellmos.ai](mailto:security@ellmos.ai), [lukas@open-bricks.org](mailto:lukas@open-bricks.org), [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
-- Verbindliche Einhaltung der 48-Stunden-Sicherheits-SLA (`INV-SLA-10`) gemäß [SECURITY.md](SECURITY.md).
+- GitHub Private Vulnerability Reporting: <https://github.com/open201miles/controlcenter-mcp/security/advisories/new>; ist das Formular nicht verfügbar, gilt der detailfreie Ausweichweg aus [SECURITY.md](SECURITY.md). Es gibt kein überwachtes Sicherheitspostfach.
+- Best-Effort-Reaktionsziele (`INV-SLA-10`) stehen in [SECURITY.md](SECURITY.md).

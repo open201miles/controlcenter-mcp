@@ -27,9 +27,9 @@ Inakzeptables Verhalten umfasst:
 
 ### Meldung und Durchsetzung
 
-Wenn Sie problematisches Verhalten beobachten, melden Sie es bitte über die im
-Repository vorgesehenen GitHub-Kanäle oder per E-Mail an
-[conduct@ellmos.ai](mailto:conduct@ellmos.ai) oder [support@lukasgeiger.com](mailto:support@lukasgeiger.com).
+Wenn Sie problematisches Verhalten beobachten, melden Sie es bitte über eine
+[detailfreie Kontaktanfrage](https://github.com/open201miles/controlcenter-mcp/issues/new?title=Conduct%20contact%20request) (Issue ohne Details);
+ein Maintainer vereinbart dann einen vertraulichen Kanal.
 Sensible Meldungen sollen nicht in öffentlichen Issues gepostet werden.
 
 Alle Beschwerden werden geprüft und angemessen bearbeitet.
@@ -62,9 +62,9 @@ Unacceptable behavior includes:
 
 ### Reporting and Enforcement
 
-If you observe abusive behavior, please use the GitHub contact channels
-provided by the repository or contact maintainers via email at
-[conduct@ellmos.ai](mailto:conduct@ellmos.ai) or [support@lukasgeiger.com](mailto:support@lukasgeiger.com).
+If you observe abusive behavior, please open a
+[detail-free contact request](https://github.com/open201miles/controlcenter-mcp/issues/new?title=Conduct%20contact%20request) (issue without details);
+a maintainer will then arrange a private channel.
 Sensitive reports should not be posted in public issues.
 
 All complaints will be reviewed and handled appropriately.

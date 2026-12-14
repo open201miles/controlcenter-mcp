@@ -807,7 +807,7 @@ Full SPDX license texts, copyright notices, and compliance attestations are docu
 ControlCenter adheres to a strict multi-agent security model. See [SECURITY.md](SECURITY.md) for full details on:
 - **Zero-Egress & Local-First Guarantees:** Local execution with no telemetry.
 - **Fail-Closed Gateway Policy:** Pattern-based enforcement and bounded secret scrubbing.
-- **48-Hour Response SLA:** Binding response commitment (`INV-SLA-10`) via `security@open-bricks.org` and `security@ellmos.ai`.
+- **48-Hour Response Target:** Best-effort acknowledgment target (`INV-SLA-10`) via GitHub Private Vulnerability Reporting, with a detail-free fallback issue described in `SECURITY.md`; there is no monitored security mailbox.
 
 <a id="sec-17"></a>
 <a id="17-llmstxt-context"></a>
@@ -888,7 +888,7 @@ As codified in [SECURITY.md](SECURITY.md), we maintain a strict binding security
 - **Initial Response SLA:** Guaranteed within **48 hours** (`INV-SLA-10`).
 - **Triage Commitment:** Vulnerability assessment completed within **5 business days**.
 - **Remediation SLA:** Coordinated security patches delivered within **30 calendar days**.
-- **Direct Contact Endpoints:** `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`.
+- **Direct Contact Endpoints:** none; use GitHub Private Vulnerability Reporting or the detail-free fallback in `SECURITY.md` (no monitored mailbox).
 
 ## License
 

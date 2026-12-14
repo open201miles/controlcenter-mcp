@@ -816,7 +816,7 @@ Vollständige SPDX-Lizenztexte, Urheberrechtshinweise und Compliance-Bestätigun
 ControlCenter folgt einem strikten Sicherheitsmodell für Multi-Agenten-Systeme. Siehe [SECURITY.md](SECURITY.md) für alle Details:
 - **Zero-Egress & Local-First-Garantie:** Lokale Ausführung ohne Telemetrie.
 - **Fail-Closed Gateway-Policy:** Regelbasierte Absicherung und begrenzte Geheimnis-Bereinigung.
-- **48-Stunden-Reaktions-SLA:** Verbindliche Rückmeldezusage (`INV-SLA-10`) über `security@open-bricks.org` und `security@ellmos.ai`.
+- **48-Stunden-Reaktionsziel:** Best-Effort-Ziel für die Bestätigung (`INV-SLA-10`) über GitHub Private Vulnerability Reporting, mit detailfreiem Ausweichweg laut `SECURITY.md`; es gibt kein überwachtes Sicherheitspostfach.
 
 <a id="sec-17"></a>
 <a id="17-llmstxt-kontext"></a>
@@ -897,7 +897,7 @@ Gemäß der verbindlichen Sicherheitsrichtlinie in [SECURITY.md](SECURITY.md):
 - **Erstreaktions-SLA:** Verbindliche Rückmeldung innerhalb von **48 Stunden** (`INV-SLA-10`).
 - **Triage-Zusage:** Fachliche Bewertung innerhalb von **5 Werktagen**.
 - **Behebungs-SLA:** Koordinierte Sicherheitspatches innerhalb von **30 Kalendertagen**.
-- **Direkte Kontaktstellen:** `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`.
+- **Direkte Kontaktstellen:** keine; GitHub Private Vulnerability Reporting oder den detailfreien Ausweichweg aus `SECURITY.md` nutzen (kein überwachtes Postfach).
 
 ## Lizenz
 
