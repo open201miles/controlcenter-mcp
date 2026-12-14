@@ -2,6 +2,10 @@
 
 ## [Unreleased] - 2026-11-16
 
+### Security Contact Fallback (2026-12-14)
+
+- **Undeliverable contact addresses removed:** `SECURITY.md` (EN/DE), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `README.md`, `README_de.md` and `THIRD_PARTY_LICENSES.md` no longer name the retired security and maintainer mailboxes. Reports go through GitHub Private Vulnerability Reporting; while that form is not enabled, a detail-free "Security contact request" issue is the fallback. Response times are best-effort targets, not a contractual SLA. Contract tests now assert the new wording. Older changelog entries stay historical. Review follow-up (2026-12-14): the fallback links now carry `template=` and point to dedicated detail-free issue templates (`security-contact.md`, `conduct-contact.md`), because `blank_issues_enabled: false` sent the plain `issues/new?title=` link to the template chooser; the README security sections and the 48h badge are best-effort wording too. Vitest 295 -> 296 (new contract test), measured 2026-12-14.
+
 ### Technical Hygiene, CI Hardening, Lockfile Security & Contract Parity (Pfad A) (2026-11-16)
 
 - **Lockfile Security Refresh (`package-lock.json` via `npm audit fix`):**

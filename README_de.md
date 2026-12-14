@@ -15,14 +15,14 @@
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Mitwirken: Leitfaden](https://img.shields.io/badge/Mitwirken-Leitfaden-blue.svg)](CONTRIBUTING.md)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
-[![Vitest](https://img.shields.io/badge/Vitest-295%20passed-brightgreen.svg)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-296%20passed-brightgreen.svg)](https://vitest.dev/)
 [![Verified: 2026-11-16](https://img.shields.io/badge/verified-2026--11--16-blue.svg)](CHANGELOG.md)
 [![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text%20Auditiert-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![MCP Tools](https://img.shields.io/badge/MCP%20Tools-34-blue.svg)](#tools)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](https://nodejs.org/)
 [![Privacy](https://img.shields.io/badge/Privacy-Local--First%20%7C%20Explicit%20HTTPS-success.svg)](SECURITY.md)
 [![Security](https://img.shields.io/badge/Security-Local--First%20%7C%20Policy--Gated-blue.svg)](SECURITY.md)
-[![Security SLA](https://img.shields.io/badge/Security%20SLA-48h%20SLA-blue.svg)](SECURITY.md)
+[![Security response target](https://img.shields.io/badge/Security%20response-48h%20target-blue.svg)](SECURITY.md)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella](https://img.shields.io/badge/Umbrella-open--bricks-blueviolet.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -81,7 +81,7 @@ ControlCenter bietet **Discovery, Profilsichtbarkeit, Dashboard-Workflows, Capab
 | **Host-Governance-Integration** | **Native Multi-Agenten-Locks (`LOCK*.txt`) & Berechtigungen** | Keine | Keine | Keine | Keine |
 | **Profil- & Stack-Verwaltung** | **Extends-Ketten, dynamische Bündel & Katalog-Probes** | Manuelle JSON-Pflege | Fest kodierte Server-Arrays | Programmatische Python-Klassen | Web-Dashboard-Konfiguration |
 | **Internationalisierung (i18n)** | **Zweisprachiger Kern (EN/DE Laufzeit-Ausgabe)** | Nur Englisch | Nur Englisch | Nur Englisch | Nur Englisch |
-| **Sicherheits-SLA & Supply-Chain** | **48h SLA, 0 Telemetrie-Abhängigkeiten, auditierte Lizenzen** | Herstellerabhängig | Ungeprüfte Drittanbieter-Tools | Große Angriffsfläche (100+ pip-Pakete) | Vertrauen in externe Cloud-Provider |
+| **Sicherheits-SLA & Supply-Chain** | **48h-Reaktionsziel, 0 Telemetrie-Abhängigkeiten, auditierte Lizenzen** | Herstellerabhängig | Ungeprüfte Drittanbieter-Tools | Große Angriffsfläche (100+ pip-Pakete) | Vertrauen in externe Cloud-Provider |
 
 ---
 
@@ -192,7 +192,7 @@ graph TD
 |   - Entscheidungen: controlcenter_list_decisions   - Inventarspiegel: inventory.db (Nur Lesen)  |
 |   - Policies & Pläne: controlcenter_list_governance- Ressourcen: controlcenter_list_resources   |
 |                                                                                                  |
-|   [INV-PRIV-05] Keine Elevation: Unprivilegierte Benutzerrechte | [INV-SLA-10] 48h Security-SLA   |
+|   [INV-PRIV-05] Keine Elevation: Unprivilegierte Benutzerrechte | [INV-SLA-10] 48h Security-Ziel  |
 +--------------------------------------------------------------------------------------------------+
 ====================================================================================================
 ```
@@ -267,7 +267,7 @@ ControlCenter erzwingt 10 architektonische und betriebliche Invarianten, um Loca
 | `INV-PERM-07` | **Hierarchische Berechtigungs-Prüfung** | Wertet die nächstgelegene `LOCK.permissions.json` hierarchisch aus (`deny > ask > allow > default`). | Transparente Prüfung ohne Vergabe synthetischer Rechte oder Zustandsänderungen. |
 | `INV-GOV-08` | **Nur-Lese Host-Governance-Föderation** | Spiegelt ausstehende Entscheidungen, Richtlinien, Pläne und BYUM-Metadaten nur-lesend. | Strikte Skalar-Projektion; führt niemals Kandidaten aus und verändert keine Daten. |
 | `INV-SYNC-09` | **Cloud-Sync-Konfliktkopien-Härtung** | Schützt das Repository vor Multi-Host-Synchronisationskonflikten und Lock-Dateien. | Umfassende `.gitignore` für `*.sync-conflict-*`, `*-CONFLIT-*` und `LOCK.*`. |
-| `INV-SLA-10` | **48-Stunden-Reaktions- & 5-Tage-Triage-SLA** | Sicherheitsmeldungen erhalten verbindliche Eingangs- und Triage-Rückmeldungen. | Dokumentiert in `SECURITY.md` mit direkten Maintainer- und Dachorganisations-Kontakten. |
+| `INV-SLA-10` | **48-Stunden-Reaktions- & 5-Tage-Triage-Ziele** | Sicherheitsmeldungen erhalten Eingangs- und Triage-Rückmeldungen nach Best Effort (keine Zusicherung). | Dokumentiert in `SECURITY.md` mit direkten Maintainer- und Dachorganisations-Kontakten. |
 
 <a id="sec-07"></a>
 <a id="status"></a>
@@ -816,7 +816,7 @@ Vollständige SPDX-Lizenztexte, Urheberrechtshinweise und Compliance-Bestätigun
 ControlCenter folgt einem strikten Sicherheitsmodell für Multi-Agenten-Systeme. Siehe [SECURITY.md](SECURITY.md) für alle Details:
 - **Zero-Egress & Local-First-Garantie:** Lokale Ausführung ohne Telemetrie.
 - **Fail-Closed Gateway-Policy:** Regelbasierte Absicherung und begrenzte Geheimnis-Bereinigung.
-- **48-Stunden-Reaktions-SLA:** Verbindliche Rückmeldezusage (`INV-SLA-10`) über `security@open-bricks.org` und `security@ellmos.ai`.
+- **48-Stunden-Reaktionsziel:** Best-Effort-Ziel für die Bestätigung (`INV-SLA-10`) über GitHub Private Vulnerability Reporting, mit detailfreiem Ausweichweg laut `SECURITY.md`; es gibt kein überwachtes Sicherheitspostfach.
 
 <a id="sec-17"></a>
 <a id="17-llmstxt-kontext"></a>
@@ -830,7 +830,7 @@ Für die automatisierte Integration von KI-Agenten, RAG-Systemen und Prompt-Opti
 <a id="ellmos-ai-ökosystem"></a>
 <a id="haftung--sicherheits-sla"></a>
 <a id="gesetzlicher-hinweis--haftung"></a>
-## ellmos-ai-Ökosystem, Gesetzliche Haftung (§ 521 BGB) & Sicherheits-SLA
+## ellmos-ai-Ökosystem, Gesetzliche Haftung (§ 521 BGB) & Sicherheits-Reaktionsziele
 
 Dieser MCP-Server ist Teil des **[ellmos-ai](https://github.com/ellmos-ai)**-Ökosystems — KI-Infrastruktur, MCP-Server und intelligente Werkzeuge.
 
@@ -891,13 +891,13 @@ Nutzung auf eigenes Risiko. Keine Wartungszusage, keine Verfügbarkeitsgarantie,
 
 This project is an unpaid open-source donation under the MIT License. Liability is limited to intent and gross negligence (§ 521 German Civil Code / BGB Gefälligkeitsrecht). Use at your own risk. No warranty, no maintenance guarantee, no fitness-for-purpose assumed.
 
-### Sicherheits-Reaktions-SLA & Schwachstellenmeldung
+### Sicherheits-Reaktionsziele & Schwachstellenmeldung
 
-Gemäß der verbindlichen Sicherheitsrichtlinie in [SECURITY.md](SECURITY.md):
-- **Erstreaktions-SLA:** Verbindliche Rückmeldung innerhalb von **48 Stunden** (`INV-SLA-10`).
-- **Triage-Zusage:** Fachliche Bewertung innerhalb von **5 Werktagen**.
-- **Behebungs-SLA:** Koordinierte Sicherheitspatches innerhalb von **30 Kalendertagen**.
-- **Direkte Kontaktstellen:** `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`.
+Gemäß der Sicherheitsrichtlinie in [SECURITY.md](SECURITY.md) (Best Effort, ohne Zusicherung):
+- **Erstreaktions-Ziel:** Rückmeldung innerhalb von **48 Stunden**, Best Effort (`INV-SLA-10`).
+- **Triage-Ziel:** fachliche Bewertung innerhalb von **5 Werktagen**, Best Effort.
+- **Behebungs-Ziel:** koordinierte Sicherheitspatches innerhalb von **30 Kalendertagen**, Best Effort. Das sind Maintainer-Ziele, keine vertragliche Zusicherung.
+- **Direkte Kontaktstellen:** keine; GitHub Private Vulnerability Reporting oder den detailfreien Ausweichweg aus `SECURITY.md` nutzen (kein überwachtes Postfach).
 
 ## Lizenz
 

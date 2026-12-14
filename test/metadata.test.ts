@@ -85,7 +85,7 @@ describe("metadata & manifest parity", () => {
       "Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg",
       "Privacy-Local--First%20%7C%20Explicit%20HTTPS-success.svg",
       "Security-Local--First%20%7C%20Policy--Gated-blue.svg",
-      "Security%20SLA-48h%20SLA-blue.svg",
+      "Security%20response-48h%20target-blue.svg",
       "actions/workflows/ci.yml/badge.svg",
     ];
 
@@ -147,10 +147,12 @@ describe("metadata & manifest parity", () => {
     expect(securityMd).toContain("Gateway Safety Model & Eigendark Invariants");
     expect(securityMd).toContain("controlcenter_invoke");
     expect(securityMd).toContain("gateway-audit.jsonl");
-    expect(securityMd).toContain("security@open-bricks.org");
-    expect(securityMd).toContain("security@ellmos.ai");
-    expect(securityMd).toContain("support@lukasgeiger.com");
-    expect(securityMd).toContain("lukas@open-bricks.org");
+    expect(securityMd).toContain("security/advisories/new");
+    // Fallback stays usable while private vulnerability reporting is disabled (EN + DE).
+    expect(securityMd.split("title=Security%20contact%20request").length - 1).toBe(2);
+    for (const dead of ["security@open-bricks.org", "security@ellmos.ai", "support@lukasgeiger.com", "lukas@open-bricks.org"]) {
+      expect(securityMd).not.toContain(dead);
+    }
     expect(securityMd).toContain("https://github.com/open201miles/controlcenter-mcp/issues");
     expect(securityMd).toContain("https://github.com/open201miles/controlcenter-mcp/security/advisories");
   });
@@ -654,8 +656,10 @@ describe("metadata & manifest parity", () => {
     expect(contributingMd).not.toMatch(/C:[/\\](?:Users|_Local_DEV)[/\\]/);
     expect(contributingMd).toContain("521 BGB");
     expect(contributingMd).toContain("Gefälligkeitsrecht");
-    expect(contributingMd).toContain("security@open-bricks.org");
-    expect(contributingMd).toContain("security@ellmos.ai");
+    expect(contributingMd).toContain("security/advisories/new");
+    for (const dead of ["security@open-bricks.org", "security@ellmos.ai", "support@lukasgeiger.com", "lukas@open-bricks.org", "conduct@ellmos.ai"]) {
+      expect(contributingMd).not.toContain(dead);
+    }
   });
 
   it("ensures CI workflows auto-assign.yml and label-sync.yml are provisioned with least privilege and concurrency", () => {
@@ -751,7 +755,7 @@ describe("metadata & manifest parity", () => {
   });
 
   it("ensures binding 30-day remediation SLA commitment (INV-SLA-10) in SECURITY.md and Level 1 SBOM", () => {
-    expect(securityMd).toContain("remediating confirmed vulnerabilities within 30 calendar days (`INV-SLA-10`)");
+    expect(securityMd).toContain("to remediate confirmed vulnerabilities within 30 calendar days (`INV-SLA-10`)");
     expect(securityMd).toContain("bestätigte Sicherheitslücken innerhalb von 30 Kalendertagen zu beheben (`INV-SLA-10`)");
 
     const thirdPartyMd = fs.readFileSync(path.join(root, "THIRD_PARTY_LICENSES.md"), "utf-8");
@@ -760,6 +764,35 @@ describe("metadata & manifest parity", () => {
 
     const thirdPartyTxt = fs.readFileSync(path.join(root, "THIRD_PARTY_LICENSES.txt"), "utf-8");
     expect(thirdPartyTxt).toContain("30-day remediation SLA");
+  });
+
+  it("keeps the security text best-effort and the no-details fallback links usable with blank issues disabled", () => {
+    // Review follow-up: README sections promised "Guaranteed"/"Remediation SLA" while SECURITY.md says best effort,
+    // and issues/new?title=... lands in the template chooser because blank_issues_enabled is false.
+    for (const doc of [readmeEn, readmeDe]) {
+      const section = doc.split(/^### (?:Security Response|Sicherheits-Reaktions)/m)[1]?.split(/^## /m)[0] ?? "";
+      expect(section).toBeTruthy();
+      expect(section).not.toMatch(/Guaranteed|Commitment|Remediation SLA|Erstreaktions-SLA|Behebungs-SLA|Triage-Zusage|Verbindliche|verbindlichen/);
+      expect(section).toMatch(/best effort|Best Effort/);
+    }
+    const tpl = (name: string) => fs.readFileSync(path.join(root, ".github", "ISSUE_TEMPLATE", name), "utf-8");
+    expect(tpl("security-contact.md")).toContain("Do NOT write any vulnerability details");
+    expect(tpl("conduct-contact.md")).toContain("Do NOT write any details");
+    expect(tpl("config.yml")).toContain("blank_issues_enabled: false");
+    const docs: Record<string, [string, string]> = {
+      "SECURITY.md": ["security-contact.md", "Security%20contact%20request"],
+      "CODE_OF_CONDUCT.md": ["conduct-contact.md", "Conduct%20contact%20request"],
+      "CONTRIBUTING.md": ["conduct-contact.md", "Conduct%20contact%20request"],
+    };
+    for (const [file, [template, title]] of Object.entries(docs)) {
+      const text = fs.readFileSync(path.join(root, file), "utf-8");
+      const links = text.match(/issues\/new\?[^)\s]*/g) ?? [];
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(link).toContain(`template=${template}`);
+        expect(link).toContain(`title=${title}`);
+      }
+    }
   });
 
   it("ensures zero hardcoded secrets and maintainer-local paths across every published text file", () => {
@@ -824,8 +857,10 @@ describe("metadata & manifest parity", () => {
     expect(coc).toContain("# Verhaltenskodex / Code of Conduct");
     expect(coc).toContain("## Deutsch");
     expect(coc).toContain("## English");
-    expect(coc).toContain("conduct@ellmos.ai");
-    expect(coc).toContain("support@lukasgeiger.com");
+    expect(coc.split("title=Conduct%20contact%20request").length - 1).toBe(2);
+    for (const dead of ["conduct@ellmos.ai", "support@lukasgeiger.com"]) {
+      expect(coc).not.toContain(dead);
+    }
     expect(coc).toContain("Contributor Covenant v2.1");
     expect(packageJson.files).toContain("CODE_OF_CONDUCT.md");
   });

@@ -42,13 +42,11 @@ Since version 0.5.0, ControlCenter includes a policy-gated gateway (`controlcent
 
 ### Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it privately via GitHub **[Private Vulnerability Reporting](https://github.com/open201miles/controlcenter-mcp/security/advisories)** or directly via email:
-- **Umbrella Security Contact:** [security@open-bricks.org](mailto:security@open-bricks.org)
-- **Security Contact:** [security@ellmos.ai](mailto:security@ellmos.ai)
-- **Maintainer:** [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
-- **Maintainer:** [lukas@open-bricks.org](mailto:lukas@open-bricks.org)
+If you discover a security vulnerability, please report it privately via GitHub **[Private Vulnerability Reporting](https://github.com/open201miles/controlcenter-mcp/security/advisories/new)**.
+- **Fallback if the link above shows no reporting form** (private reporting is not enabled for this repository): open a [detail-free security contact request](https://github.com/open201miles/controlcenter-mcp/issues/new?template=security-contact.md&title=Security%20contact%20request) that contains only the words "Security contact request" - no vulnerability details, logs, paths or data. A maintainer will then arrange a private channel.
+- There is currently no monitored security mailbox; please do not report by e-mail and never put vulnerability details into a public issue.
 
-We acknowledge receipt of vulnerability reports within 48 hours, provide a preliminary triage assessment within 5 business days, and commit to remediating confirmed vulnerabilities within 30 calendar days (`INV-SLA-10`).
+We aim to acknowledge receipt of vulnerability reports within 48 hours, to provide a preliminary triage assessment within 5 business days, and to remediate confirmed vulnerabilities within 30 calendar days (`INV-SLA-10`). These are best-effort maintainer targets, not a contractual guarantee.
 
 ### Supported Versions
 
@@ -94,13 +92,11 @@ Seit Version 0.5.0 verfügt ControlCenter über ein richtliniengesteuertes Gatew
 
 ### Meldung von Sicherheitslücken
 
-Sicherheitsrelevante Schwachstellen melden Sie bitte vertraulich über die GitHub-Funktion **[Private Vulnerability Reporting](https://github.com/open201miles/controlcenter-mcp/security/advisories)** oder direkt per E-Mail:
-- **Sicherheitskontakt (Dachorganisation):** [security@open-bricks.org](mailto:security@open-bricks.org)
-- **Sicherheitskontakt:** [security@ellmos.ai](mailto:security@ellmos.ai)
-- **Maintainer:** [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
-- **Maintainer:** [lukas@open-bricks.org](mailto:lukas@open-bricks.org)
+Sicherheitsrelevante Schwachstellen melden Sie bitte vertraulich über die GitHub-Funktion **[Private Vulnerability Reporting](https://github.com/open201miles/controlcenter-mcp/security/advisories/new)**.
+- **Ausweichweg, falls der Link oben kein Meldeformular zeigt** (private Meldungen sind für dieses Repository nicht aktiviert): eine [detailfreie Sicherheitskontakt-Anfrage](https://github.com/open201miles/controlcenter-mcp/issues/new?template=security-contact.md&title=Security%20contact%20request) eröffnen, die nur die Worte „Security contact request“ enthält - keine Schwachstellendetails, Logs, Pfade oder Daten. Ein Maintainer vereinbart dann einen vertraulichen Kanal.
+- Derzeit gibt es kein überwachtes Postfach für Sicherheitsmeldungen; bitte nicht per E-Mail melden und niemals Schwachstellendetails in ein öffentliches Issue schreiben.
 
-Wir bestätigen den Eingang von Meldungen innerhalb von 48 Stunden, liefern innerhalb von 5 Werktagen eine vorläufige Triage-Einschätzung und verpflichten uns, bestätigte Sicherheitslücken innerhalb von 30 Kalendertagen zu beheben (`INV-SLA-10`).
+Wir streben an, den Eingang von Meldungen innerhalb von 48 Stunden zu bestätigen, innerhalb von 5 Werktagen eine vorläufige Triage-Einschätzung zu geben und bestätigte Sicherheitslücken innerhalb von 30 Kalendertagen zu beheben (`INV-SLA-10`). Dies sind Best-Effort-Ziele der Maintainer, keine vertragliche Zusage.
 
 ### Unterstützte Versionen
 
