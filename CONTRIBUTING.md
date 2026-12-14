@@ -26,7 +26,7 @@ All contributions must strictly uphold our core architectural invariants:
 
 ### 2. Community Standards & Code of Conduct
 
-We are committed to providing a friendly, safe, and welcoming environment for all participants. All contributors are expected to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). Please report unacceptable behavior through a [detail-free conduct contact request](https://github.com/open201miles/controlcenter-mcp/issues/new?title=Conduct%20contact%20request) (no details in the public issue); a maintainer will then arrange a private channel.
+We are committed to providing a friendly, safe, and welcoming environment for all participants. All contributors are expected to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). Please report unacceptable behavior through a [detail-free conduct contact request](https://github.com/open201miles/controlcenter-mcp/issues/new?template=conduct-contact.md&title=Conduct%20contact%20request) (no details in the public issue); a maintainer will then arrange a private channel.
 
 ### 3. Local Development Workflow
 
@@ -93,7 +93,7 @@ Alle Beiträge müssen unsere verbindlichen Kern-Invarianten strikt einhalten:
 
 ### 2. Community-Standards & Verhaltenskodex
 
-Wir setzen uns für ein offenes, sicheres und einladendes Umfeld für alle Teilnehmenden ein. Alle Beitragenden verpflichten sich zur Einhaltung unseres [Verhaltenskodex](CODE_OF_CONDUCT.md). Bitte melden Sie inakzeptables Verhalten über eine [detailfreie Kontaktanfrage](https://github.com/open201miles/controlcenter-mcp/issues/new?title=Conduct%20contact%20request) (keine Details im öffentlichen Issue); ein Maintainer vereinbart dann einen vertraulichen Kanal.
+Wir setzen uns für ein offenes, sicheres und einladendes Umfeld für alle Teilnehmenden ein. Alle Beitragenden verpflichten sich zur Einhaltung unseres [Verhaltenskodex](CODE_OF_CONDUCT.md). Bitte melden Sie inakzeptables Verhalten über eine [detailfreie Kontaktanfrage](https://github.com/open201miles/controlcenter-mcp/issues/new?template=conduct-contact.md&title=Conduct%20contact%20request) (keine Details im öffentlichen Issue); ein Maintainer vereinbart dann einen vertraulichen Kanal.
 
 ### 3. Lokaler Entwicklungsworkflow
 

@@ -28,7 +28,7 @@ Inakzeptables Verhalten umfasst:
 ### Meldung und Durchsetzung
 
 Wenn Sie problematisches Verhalten beobachten, melden Sie es bitte über eine
-[detailfreie Kontaktanfrage](https://github.com/open201miles/controlcenter-mcp/issues/new?title=Conduct%20contact%20request) (Issue ohne Details);
+[detailfreie Kontaktanfrage](https://github.com/open201miles/controlcenter-mcp/issues/new?template=conduct-contact.md&title=Conduct%20contact%20request) (Issue ohne Details);
 ein Maintainer vereinbart dann einen vertraulichen Kanal.
 Sensible Meldungen sollen nicht in öffentlichen Issues gepostet werden.
 
@@ -63,7 +63,7 @@ Unacceptable behavior includes:
 ### Reporting and Enforcement
 
 If you observe abusive behavior, please open a
-[detail-free contact request](https://github.com/open201miles/controlcenter-mcp/issues/new?title=Conduct%20contact%20request) (issue without details);
+[detail-free contact request](https://github.com/open201miles/controlcenter-mcp/issues/new?template=conduct-contact.md&title=Conduct%20contact%20request) (issue without details);
 a maintainer will then arrange a private channel.
 Sensitive reports should not be posted in public issues.
 

@@ -85,7 +85,7 @@ describe("metadata & manifest parity", () => {
       "Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg",
       "Privacy-Local--First%20%7C%20Explicit%20HTTPS-success.svg",
       "Security-Local--First%20%7C%20Policy--Gated-blue.svg",
-      "Security%20SLA-48h%20SLA-blue.svg",
+      "Security%20response-48h%20target-blue.svg",
       "actions/workflows/ci.yml/badge.svg",
     ];
 
@@ -764,6 +764,35 @@ describe("metadata & manifest parity", () => {
 
     const thirdPartyTxt = fs.readFileSync(path.join(root, "THIRD_PARTY_LICENSES.txt"), "utf-8");
     expect(thirdPartyTxt).toContain("30-day remediation SLA");
+  });
+
+  it("keeps the security text best-effort and the no-details fallback links usable with blank issues disabled", () => {
+    // Review follow-up: README sections promised "Guaranteed"/"Remediation SLA" while SECURITY.md says best effort,
+    // and issues/new?title=... lands in the template chooser because blank_issues_enabled is false.
+    for (const doc of [readmeEn, readmeDe]) {
+      const section = doc.split(/^### (?:Security Response|Sicherheits-Reaktions)/m)[1]?.split(/^## /m)[0] ?? "";
+      expect(section).toBeTruthy();
+      expect(section).not.toMatch(/Guaranteed|Commitment|Remediation SLA|Erstreaktions-SLA|Behebungs-SLA|Triage-Zusage|Verbindliche|verbindlichen/);
+      expect(section).toMatch(/best effort|Best Effort/);
+    }
+    const tpl = (name: string) => fs.readFileSync(path.join(root, ".github", "ISSUE_TEMPLATE", name), "utf-8");
+    expect(tpl("security-contact.md")).toContain("Do NOT write any vulnerability details");
+    expect(tpl("conduct-contact.md")).toContain("Do NOT write any details");
+    expect(tpl("config.yml")).toContain("blank_issues_enabled: false");
+    const docs: Record<string, [string, string]> = {
+      "SECURITY.md": ["security-contact.md", "Security%20contact%20request"],
+      "CODE_OF_CONDUCT.md": ["conduct-contact.md", "Conduct%20contact%20request"],
+      "CONTRIBUTING.md": ["conduct-contact.md", "Conduct%20contact%20request"],
+    };
+    for (const [file, [template, title]] of Object.entries(docs)) {
+      const text = fs.readFileSync(path.join(root, file), "utf-8");
+      const links = text.match(/issues\/new\?[^)\s]*/g) ?? [];
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(link).toContain(`template=${template}`);
+        expect(link).toContain(`title=${title}`);
+      }
+    }
   });
 
   it("ensures zero hardcoded secrets and maintainer-local paths across every published text file", () => {
