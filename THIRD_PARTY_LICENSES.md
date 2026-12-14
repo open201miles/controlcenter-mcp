@@ -39,7 +39,7 @@ All direct runtime, optional, and development dependencies utilized across `ellm
 | `INV-PERM-07` | Nearest Permission Register Introspection | Recursively discovers and evaluates `LOCK.permissions.json` up directory trees | Standard path resolution | **PASS (Fail-Closed)** |
 | `INV-GOV-08` | Read-Only Host Governance Federation | Read-only federation of pending decisions, policy registry, strategic plans, and resource inventory | Read-only SQLite / JSON queries | **PASS (Read-Only)** |
 | `INV-SYNC-09` | Cloud-Sync Conflict Hardening | `.gitignore` hardened against multi-host conflict copies, temporary files, and lock files | Standard gitignore patterns | **PASS (Sync-Protected)** |
-| `INV-SLA-10` | 48h / 5d / 30d Security SLA & Coordinated Disclosure | Best-effort 48-hour acknowledgment, 5-day triage and 30-day remediation targets via GitHub Private Vulnerability Reporting or the detail-free fallback in `SECURITY.md` | Best-effort target, no contractual guarantee | **PASS (Best-effort)** |
+| `INV-SLA-10` | 48h / 5d / 30d Security SLA & Coordinated Disclosure | Best-effort 48-hour acknowledgment, 5-day triage and 30-day remediation SLA targets via GitHub Private Vulnerability Reporting or the detail-free fallback in `SECURITY.md` | Best-effort target, no contractual guarantee | **PASS (Best-effort)** |
 
 ---
 

@@ -755,7 +755,7 @@ describe("metadata & manifest parity", () => {
   });
 
   it("ensures binding 30-day remediation SLA commitment (INV-SLA-10) in SECURITY.md and Level 1 SBOM", () => {
-    expect(securityMd).toContain("remediating confirmed vulnerabilities within 30 calendar days (`INV-SLA-10`)");
+    expect(securityMd).toContain("to remediate confirmed vulnerabilities within 30 calendar days (`INV-SLA-10`)");
     expect(securityMd).toContain("bestätigte Sicherheitslücken innerhalb von 30 Kalendertagen zu beheben (`INV-SLA-10`)");
 
     const thirdPartyMd = fs.readFileSync(path.join(root, "THIRD_PARTY_LICENSES.md"), "utf-8");
