@@ -14,9 +14,6 @@
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
 [![Contributing: Guide](https://img.shields.io/badge/Contributing-Guide-blue.svg)](CONTRIBUTING.md)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
-[![Vitest](https://img.shields.io/badge/Vitest-296%20passed-brightgreen.svg)](https://vitest.dev/)
-[![Verified: 2026-11-16](https://img.shields.io/badge/verified-2026--11--16-blue.svg)](CHANGELOG.md)
-[![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Plain%20Text%20Audited-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![MCP Tools](https://img.shields.io/badge/MCP%20Tools-34-blue.svg)](#tools)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](https://nodejs.org/)
 [![Privacy](https://img.shields.io/badge/Privacy-Local--First%20%7C%20Explicit%20HTTPS-success.svg)](SECURITY.md)
@@ -33,7 +30,7 @@
 
 ### Quick Navigation
 
-[Installation](#installation) • [Target Personas](#target-personas--discoverability) • [Comparative Matrix](#comparative-matrix-vs-alternatives) • [System Architecture](#system-architecture) • [Control & Gateway Flow](#control-plane--gateway-lifecycle) • [Governance Invariants](#governance--runtime-invariants) • [Status](#status) • [Tools (34)](#tools) • [Gateway](#gateway-reaching-servers-the-host-has-not-loaded) • [Capability Bundles](#capability-bundles) • [Profile Switching](#profile-switching) • [Host Registers](#host-registers-locks-permissions-decisions-governance-resources) • [Dashboard](#dashboard) • [Third-Party Licenses](#third-party-licenses--transparency) • [Documentation](#documentation) • [Security Policy](SECURITY.md) • [llms.txt Context](llms.txt) • [Ecosystem Matrix](#ellmos-ai-ecosystem)
+[Installation](#installation) • [Target Personas](#target-personas--discoverability) • [At a glance](#comparative-matrix-vs-alternatives) • [System Architecture](#system-architecture) • [Control & Gateway Flow](#control-plane--gateway-lifecycle) • [Governance Invariants](#governance--runtime-invariants) • [Status](#status) • [Tools (34)](#tools) • [Gateway](#gateway-reaching-servers-the-host-has-not-loaded) • [Capability Bundles](#capability-bundles) • [Profile Switching](#profile-switching) • [Host Registers](#host-registers-locks-permissions-decisions-governance-resources) • [Dashboard](#dashboard) • [Third-Party Licenses](#third-party-licenses--transparency) • [Documentation](#documentation) • [Security Policy](SECURITY.md) • [llms.txt Context](llms.txt) • [Ecosystem Matrix](#ellmos-ai-ecosystem)
 
 ---
 
@@ -61,26 +58,25 @@ ControlCenter provides **discovery, profile visibility, dashboard workflows, cap
 | **Enterprise SecOps & Compliance Officers** | Auditing local developer environments, sensitive credentials, and agent autonomy boundaries. | Prompt injection attacks via untrusted tool outputs, API key leakage in stack traces, and unmonitored tool executions. | Local-first administration with no telemetry or background egress, explicit HTTPS boundaries for remote gateway calls, fail-closed policy loading (`data/gateway-policy.json`), bounded credential sanitization, untrusted data wrapping, and append-only audit trails (`gateway-audit.jsonl`). |
 | **Local Homelab Automators & AI Power Users** | Managing desktop agents, workflow engines (n8n), and local developer tools. | Fragmented tooling, opaque agent permissions, conflicting locks, and lack of a central visual overview of active MCP stacks. | Centralized local web dashboard (`127.0.0.1:3737`), bidirectional i18n (EN/DE), and unified host register mirrors for locks (`LOCK*.txt`), permissions (`LOCK.permissions.json`), and decisions. |
 
-**Discovery Keywords & High-Intent Topic Tags:** `mcp-control-plane`, `model-context-protocol`, `mcp-gateway`, `claude-code-profiles`, `policy-gated-execution`, `no-telemetry`, `local-first-ai`, `secret-scrubber`, `multi-agent-coordination`, `capability-bundles`, `fail-closed-security`, `mcp-audit-logging`, `developer-tools`.
 
 ---
 
 <a id="sec-03"></a>
 <a id="comparative-matrix-vs-alternatives"></a>
-## Comparative Matrix vs Alternatives
+## At a glance
 
-| Architectural Criterion | ellmos ControlCenter MCP | Static MCP Configurations (`claude_desktop_config.json`) | Monolithic MCP Meta-Servers | Heavyweight Agent Frameworks (LangChain / CrewAI) | Cloud LLMOps & Remote Gateways |
-|:---|:---|:---|:---|:---|:---|
-| **Architecture & Role** | **Dual Control Plane + Ephemeral Gateway** | Static JSON file | Single massive combined process | Embedded code framework | Remote hosted SaaS / proxy |
-| **Token & Context Efficiency** | **Dynamic On-Demand Tool Invocation (`controlcenter_invoke`)** | Poor (All tools must be pre-loaded into context) | Extreme bloat (Dozens of tools in prompt) | Varies (Tools loaded into Python process memory) | Network payload overhead |
-| **Process Lifecycle** | **Connect-Per-Call stdio + optional Windows Job Object (descendant-safe cleanup)** | Always-on persistent background daemons | Single monolithic background process | Tied to application execution thread | Cloud-hosted containers |
-| **Network Egress & Privacy** | **Local-first; no telemetry/background egress; explicit remote HTTPS gateway targets are supported** | Local stdio / HTTP | Local stdio | Depends on cloud LLM integrations | High egress (Tool data sent to cloud servers) |
-| **Policy Gating & Hardening** | **Fail-Closed Pattern Rules + Recursive Secret Scrubbing** | None (Direct unrestricted host access) | Rare / Custom ad-hoc filtering | Inconsistent application-level checks | Organization-level cloud IAM |
-| **Untrusted Data Isolation** | **Enforced GFM Banners for Tool Outputs** | None (Raw strings fed directly to LLM) | None | Manual prompt templates | Cloud provider sandboxing |
-| **Host Governance Awareness** | **Native Multi-Agent Locks (`LOCK*.txt`) & Permissions** | None | None | None | None |
-| **Profile & Stack Management** | **Extends Chains, Dynamic Bundles & Catalog Probes** | Manual JSON editing | Hardcoded server arrays | Programmatic Python definitions | Web dashboard configuration |
-| **Internationalization (i18n)** | **Bilingual Core (English & German runtime output)** | English only | English only | English only | English only |
-| **Security SLA & Supply Chain** | **48h response target, Zero Transitive Telemetry, Audited Licenses** | Vendor dependent | Unaudited third-party tools | Broad attack surface (100+ pip packages) | Third-party vendor trust |
+| Architectural Criterion | ellmos ControlCenter MCP |
+|:---|:---|
+| **Architecture & Role** | **Dual Control Plane + Ephemeral Gateway** |
+| **Token & Context Efficiency** | **Dynamic On-Demand Tool Invocation (`controlcenter_invoke`)** |
+| **Process Lifecycle** | **Connect-Per-Call stdio + optional Windows Job Object (descendant-safe cleanup)** |
+| **Network Egress & Privacy** | **Local-first; no telemetry/background egress; explicit remote HTTPS gateway targets are supported** |
+| **Policy Gating & Hardening** | **Fail-Closed Pattern Rules + Recursive Secret Scrubbing** |
+| **Untrusted Data Isolation** | **Enforced GFM Banners for Tool Outputs** |
+| **Host Governance Awareness** | **Native Multi-Agent Locks (`LOCK*.txt`) & Permissions** |
+| **Profile & Stack Management** | **Extends Chains, Dynamic Bundles & Catalog Probes** |
+| **Internationalization (i18n)** | **Bilingual Core (English & German runtime output)** |
+| **Security SLA & Supply Chain** | **48h response target, Zero Transitive Telemetry, Audited Licenses** |
 
 ---
 
