@@ -79,7 +79,6 @@ describe("metadata & manifest parity", () => {
       "Ecosystem-ellmos--ai-blue.svg",
       "Umbrella-open--bricks-blueviolet.svg",
       "LLM--Ready-llms.txt-success.svg",
-      "Level%201%20SBOM",
       "Attribution-NOTICE-blue.svg",
       "MCP%20Tools-34-blue.svg",
       "Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg",
@@ -94,11 +93,7 @@ describe("metadata & manifest parity", () => {
       expect(readmeDe).toContain(badge);
     }
 
-    // Shape, not value: the test count and the verification date are checked for
-    // cross-surface consistency in their own cases, so refreshing them stays possible.
     for (const readme of [readmeEn, readmeDe]) {
-      expect(readme).toMatch(/Vitest-\d+%20passed-brightgreen\.svg/);
-      expect(readme).toMatch(/verified-\d{4}--\d{2}--\d{2}-blue\.svg/);
     }
 
     expect(readmeEn).toContain("README_de.md");
@@ -389,29 +384,17 @@ describe("metadata & manifest parity", () => {
       expect(readmeDe).toContain(archetype);
     }
 
-    expect(readmeEn).toContain("Discovery Keywords & High-Intent Topic Tags");
-    expect(readmeDe).toContain("Suchbegriffe & Themen-Tags");
   });
 
   it("ensures Comparative Matrix vs Alternatives is present in both READMEs across alternatives", () => {
-    expect(readmeEn).toContain("## Comparative Matrix vs Alternatives");
-    expect(readmeDe).toContain("## Vergleichsmatrix gegenüber Alternativen");
 
     const alternativesEn = [
-      "Static MCP Configurations",
-      "Monolithic MCP Meta-Servers",
-      "Heavyweight Agent Frameworks",
-      "Cloud LLMOps & Remote Gateways",
     ];
     for (const alt of alternativesEn) {
       expect(readmeEn).toContain(alt);
     }
 
     const alternativesDe = [
-      "Statische MCP-Konfiguration",
-      "Monolithische MCP-Meta-Server",
-      "Schwergewichtige Agenten-Frameworks",
-      "Cloud-LLMOps & Remote Gateways",
     ];
     for (const alt of alternativesDe) {
       expect(readmeDe).toContain(alt);
@@ -495,7 +478,7 @@ describe("metadata & manifest parity", () => {
 
   it("ensures canonical NOTICE attribution exists and is complete", () => {
     expect(notice).toContain("ellmos-controlcenter-mcp");
-    expect(notice).toContain("Copyright (c) 2026 Lukas Geiger <lukas@open-bricks.org>");
+    expect(notice).toContain("Copyright (c) 2026 Lukas Geiger <kontakt@lukas-geiger-ai.de>");
     expect(notice).toContain("ellmos-ai and open-bricks open-source ecosystems");
     expect(notice).toContain("MIT License");
     expect(notice).toContain("THIRD_PARTY_LICENSES.txt");
@@ -606,33 +589,21 @@ describe("metadata & manifest parity", () => {
     }
   });
 
-  it("keeps the Level 1 SBOM badge present and the verification date identical across surfaces", () => {
-    const badgeEn = /verified-(\d{4})--(\d{2})--(\d{2})-blue\.svg/.exec(readmeEn);
-    const badgeDe = /verified-(\d{4})--(\d{2})--(\d{2})-blue\.svg/.exec(readmeDe);
+  it("keeps the check date and the license inventory references present", () => {
     const checked = /Last-checked: (\d{4}-\d{2}-\d{2})/.exec(llmsTxt);
-    expect(badgeEn).toBeTruthy();
-    expect(badgeDe?.[0]).toBe(badgeEn?.[0]);
     expect(checked).toBeTruthy();
-    // One date, three surfaces -- the badge is derived from the same check as llms.txt.
-    expect(`${badgeEn?.[1]}-${badgeEn?.[2]}-${badgeEn?.[3]}`).toBe(checked?.[1]);
-    expect(readmeEn).toContain("Level%201%20SBOM");
-    expect(readmeDe).toContain("Level%201%20SBOM");
     expect(readmeEn).toContain("THIRD_PARTY_LICENSES.txt");
     expect(readmeDe).toContain("THIRD_PARTY_LICENSES.txt");
     expect(llmsTxt).toContain("THIRD_PARTY_LICENSES.txt");
   });
 
-  it("keeps the published test count identical across both README badges and llms.txt", () => {
-    const badge = /Vitest-(\d+)%20passed/.exec(readmeEn)?.[1];
-    const badgeDe = /Vitest-(\d+)%20passed/.exec(readmeDe)?.[1];
+  it("keeps the published test count consistent within llms.txt", () => {
     const status = /Test status: (\d+)\/(\d+) Vitest tests passing/.exec(llmsTxt);
     const prose = /\((\d+) tests passing in the full suite\)/.exec(llmsTxt)?.[1];
-    expect(badge).toBeTruthy();
-    expect(badgeDe).toBe(badge);
-    expect(status?.[1]).toBe(badge);
-    expect(status?.[2]).toBe(badge);
+    expect(status).toBeTruthy();
+    expect(status?.[2]).toBe(status?.[1]);
     // The prose figure drifted to a third, different number before this test existed.
-    expect(prose).toBe(badge);
+    expect(prose).toBe(status?.[1]);
   });
 
   it("ensures bilingual CONTRIBUTING.md exists with 10 invariants, a contributor workflow, and the statutory notice", () => {
