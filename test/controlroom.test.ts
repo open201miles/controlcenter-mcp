@@ -1170,7 +1170,7 @@ describe.skipIf(!HAS_CANONICAL)("controlroom against the canonical lock modules"
     await fs.mkdir(path.join(mirror, "sibling"), { recursive: true });
     await fs.writeFile(path.join(mirror, "REPO.pointer.json"), JSON.stringify({
       repo_id: "ellmos-ai/clone",
-      local_locator: { repo_name: "clone", windows_default: clone }
+      local_locator: { repo_name: "clone", windows_default: clone, macos_default: clone }
     }), "utf-8");
     const index = path.join(root, "twin-index.json");
     await fs.writeFile(index, JSON.stringify({
